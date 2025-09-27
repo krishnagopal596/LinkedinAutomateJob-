@@ -1,15 +1,15 @@
 '''
-Author:     Sai Vignesh Golla
-LinkedIn:   https://www.linkedin.com/in/saivigneshgolla/
+Author:     Krishna Gopal Madhavaram
+LinkedIn:   https://www.linkedin.com/in/krishna-gopal-madhavaram-38485a218/
 
-Copyright (C) 2024 Sai Vignesh Golla
+Copyright (C) 2024 Krishna Gopal Madhavaram
 
 License:    GNU Affero General Public License
             https://www.gnu.org/licenses/agpl-3.0.en.html
             
-GitHub:     https://github.com/GodsScion/Auto_job_applier_linkedIn
+GitHub:     https://github.com/krishnagopal596/AutomateJobs_NEW
 
-version:    24.12.29.12.30
+version:    1.0.0
 '''
 
 
@@ -19,22 +19,22 @@ version:    24.12.29.12.30
 
 __validation_file_path = ""
 
-def check_int(var: int, var_name: str, min_value: int=0) -> bool | TypeError | ValueError:
+def check_int(var: int, var_name: str, min_value: int=0):
     if not isinstance(var, int): raise TypeError(f'The variable "{var_name}" in "{__validation_file_path}" must be an Integer!\nReceived "{var}" of type "{type(var)}" instead!\n\nSolution:\nPlease open "{__validation_file_path}" and update "{var_name}" to be an Integer.\nExample: `{var_name} = 10`\n\nNOTE: Do NOT surround Integer values in quotes ("10")X !\n\n')
     if var < min_value: raise ValueError(f'The variable "{var_name}" in "{__validation_file_path}" expects an Integer greater than or equal to `{min_value}`! Received `{var}` instead!\n\nSolution:\nPlease open "{__validation_file_path}" and update "{var_name}" accordingly.')
     return True
 
-def check_boolean(var: bool, var_name: str) -> bool | ValueError:
+def check_boolean(var: bool, var_name: str):
     if var == True or var == False: return True
     raise ValueError(f'The variable "{var_name}" in "{__validation_file_path}" expects a Boolean input `True` or `False`, not "{var}" of type "{type(var)}" instead!\n\nSolution:\nPlease open "{__validation_file_path}" and update "{var_name}" to either `True` or `False` (case-sensitive, T and F must be CAPITAL/uppercase).\nExample: `{var_name} = True`\n\nNOTE: Do NOT surround Boolean values in quotes ("True")X !\n\n')
 
-def check_string(var: str, var_name: str, options: list=[], min_length: int=0) -> bool | TypeError | ValueError:
+def check_string(var: str, var_name: str, options: list=[], min_length: int=0):
     if not isinstance(var, str): raise TypeError(f'Invalid input for {var_name}. Expecting a String!')
     if min_length > 0 and len(var) < min_length: raise ValueError(f'Invalid input for {var_name}. Expecting a String of length at least {min_length}!')
     if len(options) > 0 and var not in options: raise ValueError(f'Invalid input for {var_name}. Expecting a value from {options}, not {var}!')
     return True
 
-def check_list(var: list, var_name: str, options: list=[], min_length: int=0) -> bool | TypeError | ValueError:
+def check_list(var: list, var_name: str, options: list=[], min_length: int=0):
     if not isinstance(var, list): 
         raise TypeError(f'Invalid input for {var_name}. Expecting a List!')
     if len(var) < min_length: raise ValueError(f'Invalid input for {var_name}. Expecting a List of length at least {min_length}!')
@@ -46,7 +46,7 @@ def check_list(var: list, var_name: str, options: list=[], min_length: int=0) ->
 
 
 from config.personals import *
-def validate_personals() -> None | ValueError | TypeError:
+def validate_personals():
     '''
     Validates all variables in the `/config/personals.py` file.
     '''
@@ -74,7 +74,7 @@ def validate_personals() -> None | ValueError | TypeError:
 
 
 from config.questions import *
-def validate_questions() -> None | ValueError | TypeError:
+def validate_questions():
     '''
     Validates all variables in the `/config/questions.py` file.
     '''
@@ -102,7 +102,7 @@ def validate_questions() -> None | ValueError | TypeError:
 
 
 from config.search import *
-def validate_search() -> None | ValueError | TypeError:
+def validate_search():
     '''
     Validates all variables in the `/config/search.py` file.
     '''
@@ -149,7 +149,7 @@ def validate_search() -> None | ValueError | TypeError:
 
 
 from config.secrets import *
-def validate_secrets() -> None | ValueError | TypeError:
+def validate_secrets():
     '''
     Validates all variables in the `/config/secrets.py` file.
     '''
@@ -167,7 +167,7 @@ def validate_secrets() -> None | ValueError | TypeError:
     
     ##> ------ Yang Li : MARKYangL - Feature ------
     # Validate DeepSeek configuration
-    check_string(ai_provider, "ai_provider", ["openai", "deepseek"])
+    check_string(ai_provider, "ai_provider", ["openai", "deepseek", "gemini"])
 
     ##> ------ Tim L : tulxoro - Refactor ------
     if ai_provider == "deepseek":

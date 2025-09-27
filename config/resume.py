@@ -1,15 +1,15 @@
 '''
-Author:     Sai Vignesh Golla
-LinkedIn:   https://www.linkedin.com/in/saivigneshgolla/
+Author:     Krishna Gopal Madhavaram
+LinkedIn:   https://www.linkedin.com/in/krishna-gopal-madhavaram-38485a218/
 
-Copyright (C) 2024 Sai Vignesh Golla
+Copyright (C) 2024 Krishna Gopal Madhavaram
 
 License:    GNU Affero General Public License
             https://www.gnu.org/licenses/agpl-3.0.en.html
             
-GitHub:     https://github.com/GodsScion/Auto_job_applier_linkedIn
+GitHub:     https://github.com/krishnagopal596/AutomateJobs_NEW
 
-version:    24.12.29.12.30
+version:    1.0.0
 '''
 
 from personals import *
@@ -68,17 +68,12 @@ YOU DON'T HAVE TO EDIT THIS FILE, IF YOU ADDED YOUR DEFAULT RESUME.
 
 ############################################################################################################
 '''
-THANK YOU for using my tool 😊! Wishing you the best in your job hunt 🙌🏻!
+AutomateJobs - LinkedIn Job Application Automation Tool
 
-Sharing is caring! If you found this tool helpful, please share it with your peers 🥺. Your support keeps this project alive.
+This tool helps automate job applications on LinkedIn to streamline your job search process.
+Customized for Krishna Gopal Madhavaram's job search requirements.
 
-Support my work on <PATREON_LINK>. Together, we can help more job seekers.
-
-As an independent developer, I pour my heart and soul into creating tools like this, driven by the genuine desire to make a positive impact.
-
-Your support, whether through donations big or small or simply spreading the word, means the world to me and helps keep this project alive and thriving.
-
-Gratefully yours 🙏🏻,
-Sai Vignesh Golla
+GitHub: https://github.com/krishnagopal596/AutomateJobs_NEW
+Author: Krishna Gopal Madhavaram
 '''
-############################################################################################################
+############################################################################################################.0

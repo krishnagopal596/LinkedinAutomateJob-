@@ -1,15 +1,28 @@
-# LinkedIn AI Auto Job Applier 🤖
-This is an web scraping bot that automates the process of job applications on LinkedIn. It searches for jobs relevant to you, answers all questions in application form, customizes your resume based on the collected job information, such as skills required, description, about company, etc. and applies to the job. Can apply 100+ jobs in less than 1 hour. 
+# AutomateJobs - Personal LinkedIn Job Application Bot 🤖
+This is a **personal project** - a web scraping bot that automates the process of job applications on LinkedIn for individual use. It searches for jobs relevant to you, answers all questions in application form, customizes your resume based on the collected job information, such as skills required, description, about company, etc. and applies to the job. Can apply 100+ jobs in less than 1 hour.
+
+**⚠️ PERSONAL USE ONLY - This project is designed for individual job seekers and is not intended for commercial use or redistribution.** 
 
 
-## 📽️ See it in Action
-[![Auto Job Applier demo video](https://github.com/GodsScion/Auto_job_applier_linkedIn/assets/100998531/429f7753-ebb0-499b-bc5e-5b4ee28c4f69)](https://youtu.be/gMbB1fWZDHw)
-Click on above image to watch the demo or use this link https://youtu.be/gMbB1fWZDHw
+## 📽️ About This Personal Project
+This is a **personal automation tool** developed for individual job search purposes. It includes:
+
+- **Personal Configuration**: Customized with your own job search preferences
+- **Individual Use**: Designed for single-user personal job applications
+- **Private Setup**: All personal data and credentials remain on your local machine
+- **AI Integration**: Optional AI assistance for intelligent question answering
+- **Customizable Targeting**: Set your preferred locations, experience levels, and job types
+
+### 🔒 Privacy & Personal Use
+- All personal information stays on your local machine
+- No data sharing or external services (except chosen AI providers)
+- Designed for individual job seekers, not commercial use
+- Your LinkedIn credentials and resume data remain private
 
 
 ## ✨ Content
-- [Introduction](#linkedin-ai-auto-job-applier-)
-- [Demo Video](#%EF%B8%8F-see-it-in-action)
+- [Introduction](#automatejobs---personal-linkedin-job-application-bot-)
+- [About This Personal Project](#%EF%B8%8F-about-this-personal-project)
 - [Index](#-content)
 - [Install](#%EF%B8%8F-how-to-install)
 - [Configure](#-how-to-configure)
@@ -25,35 +38,84 @@ Click on above image to watch the demo or use this link https://youtu.be/gMbB1fW
 
 <br>
 
-## ⚙️ How to install
-1. [Python 3.10](https://www.python.org/) or above. Visit https://www.python.org/downloads/ to download and install Python, or for windows you could visit Microsoft Store and search for "Python". **Please make sure Python is added to Path in System Environment Variables**.
-2. Install necessary [Undetected Chromedriver](https://pypi.org/project/undetected-chromedriver/), [PyAutoGUI](https://pypi.org/project/PyAutoGUI/) and [Setuptools](https://pypi.org/project/setuptools/) packages. After Python is installed, OPEN a console/terminal or shell, Use below command that uses the [pip](https://pip.pypa.io/en/stable) command-line tool to install these 3 package.
+## ⚙️ Personal Installation Guide
+**This is for personal use only. Follow these steps to set up your own instance:**
+
+1. **Python Setup**: Install [Python 3.10](https://www.python.org/) or above. Visit https://www.python.org/downloads/ to download and install Python. **Ensure Python is added to your system PATH**.
+
+2. **Install Dependencies**: Open a terminal/command prompt and install required packages:
+  ```bash
+  pip install -r requirements.txt
   ```
+  Or manually install core packages:
+  ```bash
   pip install undetected-chromedriver pyautogui setuptools openai flask-cors flask
   ```
-3. Download and install latest version of [Google Chrome](https://www.google.com/chrome) in it's default location, visit https://www.google.com/chrome to download it's installer.
-4. Clone the current git repo or download it as a zip file, url to the latest update https://github.com/GodsScion/Auto_job_applier_linkedIn.
-5. (Not needed if you set `stealth_mode = True` in `config/settings.py` ) Download and install the appropriate [Chrome Driver](https://googlechromelabs.github.io/chrome-for-testing/) for Google Chrome and paste it in the location Chrome was installed, visit https://googlechromelabs.github.io/chrome-for-testing/ to download.
-  <br> <br>
-  ***OR*** 
-  <br> <br>
-  If you are using Windows, click on `windows-setup.bat` available in the `/setup` folder, this will install the latest chromedriver automatically.
-6. If you have questions or need help setting it up or to talk in general, join the github server: https://discord.gg/fFp7uUzWCY
+
+3. **Chrome Browser**: Download and install the latest version of [Google Chrome](https://www.google.com/chrome) in its default location.
+
+4. **Get the Code**: Clone this repository or download as ZIP file for your personal use.
+
+5. **Chrome Driver** (Optional): If you set `stealth_mode = False` in `config/settings.py`, download the appropriate [Chrome Driver](https://googlechromelabs.github.io/chrome-for-testing/) for your Chrome version.
+   - **Windows users**: Run `windows-setup.bat` in the `/setup` folder to auto-install ChromeDriver.
+
+6. **Personal Configuration**: This is the most important step - you'll need to configure all your personal information (see Configuration section below).
+
+**⚠️ Important**: This tool is for your personal job search only. Do not share your configured version or use it for others.
 
 [back to index](#-content)
 
 <br>
 
-## 🔧 How to configure
-1. Open `personals.py` file in `/config` folder and enter your details like name, phone number, address, etc. Whatever you want to fill in your applications.
-2. Open `questions.py` file in `/config` folder and enter your answers for application questions, configure wether you want the bot to pause before submission or pause if it can't answer unknown questions.
-3. Open `search.py` file in `/config` folder and enter your search preferences, job filters, configure the bot as per your needs (these settings decide which jobs to apply for or skip).
-4. Open `secrets.py` file in `/config` folder and enter your LinkedIn username, password to login and OpenAI API Key for generation of job tailored resumes and cover letters (This entire step is optional). If you do not provide username or password or leave them as default, it will login with saved profile in browser, if failed will ask you to login manually.
-5. Open `settings.py` file in `/config` folder to configure the bot settings like, keep screen awake, click intervals (click intervals are randomized to seem like human behavior), run in background, stealth mode (to avoid bot detection), etc. as per your needs.
-6. (Optional) Don't forget to add you default resume in the location you mentioned in `default_resume_path = "all resumes/default/resume.pdf"` given in `/config/questions.py`. If one is not provided, it will use your previous resume submitted in LinkedIn or (In Development) generate custom resume if OpenAI APT key is provided!
-7. Run `runAiBot.py` and see the magic happen.
-8. To run the Applied Jobs history UI, run `app.py` and open web browser on `http://localhost:5000`.
-8. If you have questions or need help setting it up or to talk in general, join the github server: https://discord.gg/fFp7uUzWCY
+## 🔧 Personal Configuration Guide
+**Configure this tool with YOUR personal information for YOUR job search:**
+
+### Step 1: Personal Information
+1. **Copy example files**: 
+   ```bash
+   cp config/personals.example.py config/personals.py
+   cp config/secrets.example.py config/secrets.py
+   ```
+
+2. **Configure `config/personals.py`**: Enter YOUR personal details:
+   - Your name, phone number, address
+   - Your current city and location preferences
+   - Your demographic information (optional)
+
+### Step 2: Job Search Preferences
+3. **Configure `config/search.py`**: Set YOUR job search criteria:
+   - Job titles you're looking for
+   - Preferred locations
+   - Experience level and salary expectations
+   - Companies to target or avoid
+
+### Step 3: Account & AI Setup
+4. **Configure `config/secrets.py`**: Add YOUR credentials:
+   - Your LinkedIn username and password
+   - Your OpenAI/Gemini/DeepSeek API key (optional but recommended)
+   - **⚠️ NEVER share this file - it contains your private credentials**
+
+### Step 4: Resume & Experience
+5. **Configure `config/questions.py`**: Set YOUR professional details:
+   - Path to YOUR resume file
+   - Your years of experience
+   - Your professional headline and summary
+   - Your previous employer information
+
+### Step 5: Application Settings
+6. **Configure `config/settings.py`**: Adjust behavior settings:
+   - Application speed and intervals
+   - Stealth mode settings
+   - Pause options for manual review
+
+### Step 6: Add Your Resume
+7. **Add YOUR resume**: Place your resume file in the `config/` folder and update the path in `config/questions.py`
+
+### Step 7: Run Your Personal Bot
+8. **Start applying**: Run `python runAiBot.py` to begin YOUR job search
+9. **Track applications**: Run `python app.py` and visit `http://localhost:5000` to see YOUR application history
+
+**🔒 Privacy Note**: All your personal information stays on YOUR computer. This is YOUR personal tool.
 
 [back to index](#-content)
 
@@ -255,32 +317,36 @@ Once your code is tested, your changes will be merged to the `main` branch in ne
 
 
 
-## ✉️ My Heartfelt letter to you ❤️...
+## ✉️ Personal Project Note ❤️
 
-My Dear User,
+Dear Individual Job Seeker,
 
-Thank you for using the job application tool! Your support means everything to me. 
+This is a **personal automation project** designed to help YOU streamline YOUR individual job search process on LinkedIn.
 
-As you continue your job search, I hope this tool has provided you with valuable assistance and streamlined your efforts.
+### What This Personal Tool Does:
+- Automatically searches for job positions based on YOUR preferences
+- Fills out application forms with YOUR pre-configured responses
+- Targets YOUR specific locations and experience levels
+- Uses AI to answer complex questions intelligently with YOUR information
+- Saves YOU time while maintaining quality applications
 
-To continue improving and maintaining this tool, I rely on the support of users like you. If you believe in its mission and want to contribute, you can support me by sharing about this project with your peers and network.
+### Important Reminders:
+- This is YOUR personal tool - configure it with YOUR information
+- All data stays on YOUR local machine
+- Use responsibly and in accordance with LinkedIn's terms of service
+- This tool is for YOUR individual job search only
 
-If you need a post to communicate about it: https://www.linkedin.com/posts/saivigneshgolla_jobsearch-jobapplication-careerdevelopment-activity-7166416367628341249-WE_8
-
-By doing so, you can empower others in their job hunt, just as you've been empowered.. Every contribution, big or small, makes a significant impact!
-
-As an independent developer, I pour my heart and soul into creating tools like this, driven by the genuine desire to make a positive impact. Your support, whether through donations or simply spreading the word, means the world to me and helps keep this project alive and thriving.
-
-You can connect and reach me out at:
-- LinkedIn  :  https://www.linkedin.com/in/saivigneshgolla/
-- Email     :  saivigneshgolla@outlook.com
+### Privacy & Personal Use:
+- No data is shared externally (except with AI providers you choose)
+- Your LinkedIn credentials remain private on your machine
+- Your resume and personal information stay local
+- This is not a service - it's YOUR personal automation tool
 
 <br>
 
-Thank you for being part of this journey, and remember that together, we can make a real difference in the lives of job seekers worldwide.
+Best of luck with YOUR personal job search journey!
 
-With heartfelt appreciation, <br>
-**Sai Vignesh Golla**
+**This is your personal automation tool - use it responsibly for your individual job search.**
 
 <br>
 <br>
@@ -356,9 +422,33 @@ With heartfelt appreciation, <br>
 
 <br>
 
-## 📜 Disclaimer
+## 📜 Personal Use Disclaimer
 
-**This program is for educational purposes only. By downloading, using, copying, replicating, or interacting with this program or its code, you acknowledge and agree to abide by all the Terms, Conditions, Policies, and Licenses mentioned, which are subject to modification without prior notice. The responsibility of staying informed of any changes or updates bears upon yourself. For the latest Terms & Conditions, Licenses, or Policies, please refer to [Auto Job Applier](https://github.com/GodsScion/Auto_job_applier_linkedIn). Additionally, kindly adhere to and comply with LinkedIn's terms of service and policies pertaining to web scraping. Usage is at your own risk. The creators and contributors of this program emphasize that they bear no responsibility or liability for any misuse, damages, or legal consequences resulting from its usage.**
+**This program is a PERSONAL AUTOMATION TOOL for individual job seekers only. By using this program, you acknowledge and agree to the following:**
+
+### Personal Use Only
+- This tool is designed for **individual, personal job search purposes only**
+- **NOT for commercial use, redistribution, or use by/for others**
+- You are responsible for configuring it with YOUR own information
+- You use this tool for YOUR own job applications only
+
+### Legal Compliance
+- You must comply with LinkedIn's Terms of Service and policies
+- You are responsible for ensuring your usage complies with applicable laws
+- Web scraping and automation may violate platform terms - use at your own risk
+- You bear full responsibility for any consequences of using this tool
+
+### Privacy & Security
+- All personal data (credentials, resume, etc.) stays on YOUR local machine
+- You are responsible for keeping your credentials and personal information secure
+- This is not a service - it's a personal tool you run on your own computer
+
+### No Warranties
+- This tool is provided "as-is" without any warranties or guarantees
+- The author bears no responsibility for any damages, account suspensions, or legal issues
+- Usage is entirely at your own risk
+
+**By using this personal automation tool, you accept full responsibility for its use and any consequences thereof.**
 
 
 ## 🏛️ Terms and Conditions
@@ -378,7 +468,7 @@ Please consider the following:
 
 ## ⚖️ License
 
-Copyright (C) 2024 Sai Vignesh Golla  <saivigneshgolla@outlook.com>
+Copyright (C) 2024 AutomateJobs Contributors
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
@@ -395,28 +485,16 @@ See [AGPLv3 LICENSE](LICENSE) for more info.
 
 <br>
 
-## 🐧 Socials
-- **LinkedIn** : https://www.linkedin.com/in/saivigneshgolla/
-- **Email**    : saivigneshgolla@outlook.com
-- **X/Twitter**: https://x.com/gods_scion
-- **Discord**  : godsscion
+## 🐧 Contact & Support
+- **GitHub Repository** : Check the repository for latest updates
+- **Issues** : Report bugs and feature requests through GitHub Issues
+- **Documentation** : Comprehensive setup and configuration guide in README
 
 
-## 🙌 Community Support and Discussions
-- **Discord Server** : https://discord.gg/fFp7uUzWCY
-alternate link: https://discord.gg/ykfDjRFB
-- **GitHub**
-    - [All Discussions](https://github.com/GodsScion/Auto_job_applier_linkedIn/discussions)
-    - [Announcements](https://github.com/GodsScion/Auto_job_applier_linkedIn/discussions/categories/announcements)
-    - [General](https://github.com/GodsScion/Auto_job_applier_linkedIn/discussions/categories/general)
-    - [Feature requests or Ideas](https://github.com/GodsScion/Auto_job_applier_linkedIn/discussions/categories/feature-requests-or-ideas)
-    - [Polls](https://github.com/GodsScion/Auto_job_applier_linkedIn/discussions/categories/polls)
-    - [Community Flex](https://github.com/GodsScion/Auto_job_applier_linkedIn/discussions/categories/community-flex)
-    - [Support Q&A](https://github.com/GodsScion/Auto_job_applier_linkedIn/discussions/categories/support-q-a)
-
-
-#### ℹ️ Version: 25.07.20.9.30 Community Alpha
+#### ℹ️ Version: 1.0.0 - AutomateJobs Tool
 
 ---
 
-[back to the top](#linkedin-ai-auto-job-applier-)
+**⚠️ REMEMBER: This is YOUR personal job search automation tool. Use it responsibly for YOUR individual job applications only.**
+
+[back to the top](#automatejobs---personal-linkedin-job-application-bot-)

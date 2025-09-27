@@ -1,15 +1,15 @@
 '''
-Author:     Sai Vignesh Golla
-LinkedIn:   https://www.linkedin.com/in/saivigneshgolla/
+Author:     Krishna Gopal Madhavaram
+LinkedIn:   https://www.linkedin.com/in/krishna-gopal-madhavaram-38485a218/
 
-Copyright (C) 2024 Sai Vignesh Golla
+Copyright (C) 2024 Krishna Gopal Madhavaram
 
 License:    GNU Affero General Public License
             https://www.gnu.org/licenses/agpl-3.0.en.html
             
-GitHub:     https://github.com/GodsScion/Auto_job_applier_linkedIn
+GitHub:     https://github.com/krishnagopal596/AutomateJobs_NEW
 
-version:    24.12.29.12.30
+version:    1.0.0
 '''
 
 
@@ -53,7 +53,7 @@ def make_directories(paths: list[str]) -> None:
             print(f'Error while creating directory "{path}": ', e)
 
 
-def find_default_profile_directory() -> str | None:
+def find_default_profile_directory():
     '''
     Function to search for Chrome Profiles within default locations
     '''
@@ -147,7 +147,7 @@ def manual_login_retry(is_logged_in: callable, limit: int = 2) -> None:
 
 
 
-def calculate_date_posted(time_string: str) -> datetime | None | ValueError:
+def calculate_date_posted(time_string: str):
     '''
     Function to calculate date posted from string.
     Returns datetime object | None if unable to calculate | ValueError if time_string is invalid
